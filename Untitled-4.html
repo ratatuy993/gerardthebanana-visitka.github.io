@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гера · всё о нём/ней</title>
+    <style>
+        /* Сброс и базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Фон: фиолетово‑красная градиентная плитка (как просили) */
+            background: 
+                repeating-linear-gradient(45deg, 
+                    rgba(138, 43, 226, 0.35) 0px, rgba(138, 43, 226, 0.35) 40px,
+                    rgba(220, 20, 60, 0.25) 40px, rgba(220, 20, 60, 0.25) 80px,
+                    rgba(75, 0, 130, 0.4) 80px, rgba(75, 0, 130, 0.4) 120px,
+                    rgba(255, 69, 0, 0.2) 120px, rgba(255, 69, 0, 0.2) 160px
+                ),
+                linear-gradient(145deg, #1a001a, #2e0f3a, #3b1a2b);
+            background-blend-mode: overlay, normal;
+            background-attachment: fixed;
+        }
+
+        /* Основная карточка — стекло с банановым оттенком */
+        .banana-card {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 245, 200, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 30px 45px;
+            box-shadow: 0 25px 50px -8px rgba(120, 0, 60, 0.7), 0 0 0 2px #ffda7a inset, 0 0 0 5px #b45f2e inset;
+            border: 3px solid #f9e076;
+            transition: transform 0.2s ease;
+        }
+
+        .banana-card:hover {
+            transform: scale(1.01);
+        }
+
+        /* Банановая шапка */
+        .header-bunch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .banana-icon {
+            font-size: 5.2rem;
+            line-height: 1;
+            filter: drop-shadow(8px 12px 0 rgba(180, 80, 20, 0.4));
+            margin-bottom: 10px;
+            transform: rotate(5deg);
+            transition: transform 0.2s;
+        }
+
+        .banana-icon:hover {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #4d1f00;
+            text-shadow: 4px 4px 0 #ffb347, 6px 6px 0 rgba(190, 60, 120, 0.5);
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #7a2e00, #aa4d0e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-stroke: 2px #ffd966;
+            margin-top: -5px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            background: #350b1fbb;
+            color: #fee7b0;
+            padding: 8px 25px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 2px solid #ffb380;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* НОВЫЙ БЛОК — белый фон с вопросами-ответами */
+        .white-faq {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 50px 20px 50px 20px;
+            padding: 30px 25px;
+            margin: 30px 0 25px;
+            box-shadow: 0 15px 0 #a83e6b, 0 20px 30px rgba(0, 0, 0, 0.4);
+            border: 4px solid #fff0ce;
+            transition: 0.1s;
+            color: #2e0015;
+        }
+
+        .white-faq p {
+            margin-bottom: 16px;
+            line-height: 1.5;
+            font-size: 1.15rem;
+        }
+
+        .white-faq p:last-child {
+            margin-bottom: 0;
+        }
+
+ratatuy, [21.02.2026 10:21]
+.question {
+            font-weight: 800;
+            color: #92004e;
+            background: #ffe6aa;
+            display: inline-block;
+            padding: 0 12px 0 8px;
+            border-radius: 30px 8px 8px 30px;
+            font-size: 1.2rem;
+            margin-right: 8px;
+            border-left: 6px solid #ff5100;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .answer {
+            font-weight: 600;
+            color: #1b0033;
+            background: #fbc8d5b0;
+            padding: 3px 12px 3px 8px;
+            border-radius: 30px;
+            display: inline;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            border: 2px dotted #aa0055;
+        }
+
+        /* акцент для "Да" / "Нет" / особых фраз */
+        .highlight {
+            background: #ffd966;
+            color: black;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 40px;
+            border: 2px solid #ba2b75;
+        }
+
+        /* Сетка ссылок */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin: 25px 0 20px;
+        }
+
+        /* каждая плитка — тоже градиент + банан */
+        .link-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 8px;
+            background: linear-gradient(135deg, #ffdbb5, #ffb07c);
+            border-radius: 50px 20px 50px 20px;
+            color: #2c0b00;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 0 #772200, 0 6px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid #fdea90;
+            transition: all 0.12s linear;
+            text-shadow: 1px 1px 0 #ffbb88;
+            word-break: break-word;
+            text-align: center;
+        }
+
+        .link-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 0 #882a0a, 0 10px 20px #36002b;
+            background: linear-gradient(145deg, #ffe5a3, #ff9166);
+            border-color: #fff3bf;
+        }
+
+        .link-tile:active {
+            transform: translateY(6px);
+            box-shadow: 0 5px 0 #551a00, 0 6px 12px black;
+        }
+
+        /* маленькие бананчики в плитках */
+        .tile-banana {
+            font-size: 2rem;
+            line-height: 1;
+            filter: drop-shadow(2px 4px 2px #b45f06);
+        }
+
+        /* дополнительная зона соц символов (декор) */
+        .extra-bananas {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            font-size: 2.4rem;
+            opacity: 0.9;
+            color: #723b1b;
+            text-shadow: 3px 3px 0 #ff69b4;
+            flex-wrap: wrap;
+        }
+
+        .extra-bananas span {
+            transform: rotate(5deg);
+            transition: 0.2s;
+            cursor: default;
+        }
+
+        .extra-bananas span:hover {
+            transform: rotate(-5deg) scale(1.2);
+            color: #b14b0e;
+            text-shadow: 0 0 10px #ff00a2;
+        }
+
+        /* фиолетово‑красные вкрапления (уголки) */
+        .corner-gradient {
+            height: 6px;
+            width: 180px;
+            background: linear-gradient(90deg, #b30086, #ff4444, #aa00aa);
+            border-radius: 6px;
+            margin: 20px auto 5px;
+        }
+
+        /* адаптация */
+        @media (max-width: 550px) {
+            .banana-card {
+                padding: 20px 15px 30px;
+                border-radius: 40px;
+            }
+            h1 {
+                font-size: 2.2rem;
+                text-align: center;
+
+ratatuy, [21.02.2026 10:21]
+}
+            .white-faq {
+                padding: 20px 15px;
+            }
+            .question, .answer {
+                display: inline;
+                font-size: 1rem;
+            }
+            .link-tile {
+                font-size: 1rem;
+                padding: 15px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banana-card">
+        <div class="header-bunch">
+            <div class="banana-icon">🍌🍌🍌</div>
+            <h1>GERARD THE BANANA</h1>
+        </div>
+
+        <!-- градиентная полоска (фиолетово-красная) -->
+        <div class="corner-gradient"></div>
+
+        <!-- НАЧАЛО БЕЛОГО ТЕКСТОВОГО БЛОКА (ВОПРОСЫ-ОТВЕТЫ) -->
+        <div class="white-faq">
+            <p>
+                🍌 Q: Как тебя зовут? Сколько лет и тд?<br>
+                А: я Гера! Мне 22 года, я стримлер, художник, музыкант, аниматор,
+                 гей, бот, клоун, гуль
+            </p>
+            <p>
+                🍌 Q: Ты парень или девушка?<br>
+                А: Да
+            </p>
+            <p>
+                🍌 Q: А рисуешь на заказ?<br>
+                А: Да, потому что я люблю деньги.
+            </p>
+            <p>
+                🍌 Q: А бесплатно нарисуешь?<br>
+                A: Нет, потому что я люблю деньги.
+            </p>
+            <p>
+                🍌 Q: Какой твой ориджин?<br>
+                A: Проще говоря, я чорт. Поэтому ушки и зубки острые
+            </p>
+            <p>
+                🍌 Q: Вебка будет?<br>
+                А: Спросите у другого витубера
+            </p>
+            <div style="text-align: right; margin-top: 15px; font-size: 1.3rem; opacity: 0.9;">🍌 ⚡ 🍌</div>
+        </div>
+        <!-- КОНЕЦ БЕЛОГО БЛОКА -->
+
+        <!-- снова фиолетово‑красная полоска (плиточный намёк) -->
+        <div style="background: repeating-linear-gradient(45deg, #b654b6, #ff5f5f 20px, #c71585 20px, #ff4040 40px); height: 10px; width: 100%; border-radius: 20px; margin: 20px 0 10px;"></div>
+
+        <!-- Сетка со ссылками (6 штук + каждая с бананом) -->
+        <div class="links-grid">
+            <a href="https://twitch.tv/gerardthebanana" class="link-tile" target="_blank" rel="noopener noreferrer">
+                <span class="tile-banana">🍌</span> Twitch <span class="tile-banana">🍌</span>
+            </a>
+            <a href="https://youtube.com/@gerardthebanana?si=IJjyyndlB2qsdp8v" class="link-tile" target="_blank" rel="noopener noreferrer">
+                <span class="tile-banana">🍌</span> YouTube <span class="tile-banana">🍌</span>
+            </a>
+            <a href="https://t.me/geralox" class="link-tile" target="_blank" rel="noopener noreferrer">
+                <span class="tile-banana">🍌</span> TG основа <span class="tile-banana">🍌</span>
+            </a>
+            <a href="https://boosty.to/gerardthebanana" class="link-tile" target="_blank" rel="noopener noreferrer">
+                <span class="tile-banana">🍌</span> Boosty <span class="tile-banana">🍌</span>
+            </a>
+            <a href="https://discord.com/invite/UVrbgVMemf" class="link-tile" target="_blank" rel="noopener noreferrer">
+                <span class="tile-banana">🍌</span> Discord <span class="tile-banana">🍌</span>
+            </a>
+            <a href="https://www.donationalerts.com/r/gerardthebanana" class="link-tile" target="_blank" rel="noopener noreferrer">
+                <span class="tile-banana">🍌</span> Donate <span class="tile-banana">🍌</span>
+            </a>
+        </div>
+
+ratatuy (с любовью и старанием)
+<!-- нижний ряд — просто банановое настроение -->
+        <div class="extra-bananas">
+            <span>🍌</span>
+            <span>🍌🍌</span>
+            <span>🍌</span>
+            <span>🍌🍌</span>
+            <span>🍌</span>
+        </div>
+
+        <!-- маленькая подпись, что всё живое -->
+        <p style="text-align: center; margin-top: 20px; font-weight: 600; color: #3c0024; background: #fcd5a5b3; padding: 8px; border-radius: 40px; border: 2px dashed #9b315b;">
+            ⚡ все ссылки и факты нашего любимого стримлера GerardTheBanana ⚡
+        </p>
+    </div>
+</body>
+</html>
